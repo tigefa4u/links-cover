@@ -1,0 +1,20 @@
+[back]
+other = "Kembali"
+
+[openLink]
+other = "Buka tautan"
+
+[published]
+other = "Dipublikasikan"
+
+[pageNotFound]
+other = "Halaman tidak ditemukan"
+
+[backHome]
+other = "Kembali ke beranda"
+
+[toggleTheme]
+other = "Ganti tema warna"
+
+[languageSwitch]
+other = "Bahasa"

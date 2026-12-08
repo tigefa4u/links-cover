@@ -1,14 +1,14 @@
 {{ define "main" }}
   <main class="px-3 mx-auto text-start single" style="max-width: 44rem;">
-    <a class="btn btn-outline-theme btn-sm mb-4" href="{{ "/" | relURL }}"><i class="bi bi-arrow-left me-1"></i>Back</a>
+    <a class="btn btn-outline-theme btn-sm mb-4" href="{{ "/" | relURL }}"><i class="bi bi-arrow-left me-1"></i>{{ T "back" }}</a>
     {{ with site.Params.avatar }}
     <img src="{{ . | absURL }}" alt="{{ site.Title }}" class="rounded-circle mb-3 avatar" width="96" height="96">
     {{ end }}
     <h1 class="display-5 fw-bold mb-1">{{ .Title }}</h1>
     {{ with .Params.subtitle }}<p class="lead mb-3">{{ . }}</p>{{ end }}
     <div class="mb-4">
-      {{ with .Params.href }}<a class="btn btn-outline-theme" href="{{ . }}" target="_blank" rel="noopener noreferrer">Open link</a>{{ end }}
-      {{ with .Date }}<small class="text-secondary-emphasis ms-2">Published {{ .Format "January 2, 2006" }}</small>{{ end }}
+      {{ with .Params.href }}<a class="btn btn-outline-theme" href="{{ . }}" target="_blank" rel="noopener noreferrer">{{ T "openLink" }}</a>{{ end }}
+      {{ with .Date }}<small class="text-secondary-emphasis ms-2">{{ T "published" }} {{ .Format "January 2, 2006" }}</small>{{ end }}
     </div>
     <div class="content">
       {{ .Content }}

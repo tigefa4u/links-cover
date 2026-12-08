@@ -13,7 +13,8 @@ A minimal link-in-bio (link.tree-style) [Hugo](https://gohugo.io) theme built on
 - Vendored assets: no external CDN, works offline.
 - RSS feed of your links (`/index.xml`).
 - `hugo new link "name"` archetype for adding links.
-- i18n-ready (`site.Language.LanguageCode`), responsive, 404 page.
+- i18n-ready (`site.Language.Locale`), responsive, 404 page.
+- **Multilingual** (see [Configuration](https://gohugo.io/configuration/languages/)): built-in English + Indonesian UI strings, language switcher, per-language params and content. See the [English docs](https://example.org/docs/en/) / [dokumentasi Indonesia](https://example.org/docs/id/).
 
 ## Requirements
 
@@ -55,7 +56,7 @@ Open <http://localhost:1313>.
 baseURL = "https://example.org/"
 title = "Ada Lovelace"
 theme = "links-cover"
-languageCode = "en-us"
+locale = "en-US"
 
 [params]
   description = "Short bio shown under the name."
@@ -75,6 +76,37 @@ languageCode = "en-us"
 ```
 
 The `social` map keys map to Bootstrap Icons via `layouts/partials/social-icon.html` — add any key, or extend that partial for your own icon.
+
+### Multilingual
+
+Links Cover is fully multilingual. Define languages under `languages`:
+
+```toml
+[languages]
+  [languages.en]
+    locale = "en-US"
+    label = "English"
+    weight = 1
+  [languages.id]
+    locale = "id-ID"
+    label = "Indonesia"
+    weight = 2
+```
+
+- Each language gets `locale`, `label` (used by the auto-rendered language switcher), and `weight`.
+- Per-language `params` (description, tagline, …) override global ones:
+
+```toml
+[languages.id.params]
+  description = "Penggemar Analytical Engine dan pemecah kode."
+  tagline = "Analis & insinyur"
+```
+
+- Content translations go in a folder named after the language key: `content/id/links/github.md` for Indonesian.
+- UI strings (Back, Open link, Page not found, …) live in `i18n/en.toml` (English) and `i18n/id.toml` (Indonesian). Add any language as `i18n/<lang>.toml`; missing keys fall back to English.
+- Language switcher renders automatically (top-left) for multilingual sites.
+
+Full walkthrough: [Configuration docs (English)](https://example.org/docs/en/) and [dokumentasi konfigurasi (Indonesia)](https://example.org/docs/id/).
 
 ### Links
 

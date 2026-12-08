@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Configuration — Links Cover</title>
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="d-flex h-100 text-center">
+  <div class="cover-container d-flex w-100 h-100 p-3 mx-auto flex-column">
+    <main class="px-3 mx-auto text-start single" style="max-width: 44rem;">
+      <a class="btn btn-outline-theme btn-sm mb-4" href="/"><i class="bi bi-arrow-left me-1"></i>Back</a>
+      <h1 class="display-5 fw-bold mb-3">Configuration</h1>
+      <div class="content mb-3">
+        <p>Links Cover is fully multilingual — it uses <a href="https://gohugo.io/configuration/languages/" target="_blank" rel="noopener">Hugo languages</a>.</p>
+        <h2>Configure languages</h2>
+        <p>Add a <code>languages</code> block to your site config. Language keys must be valid <a href="https://datatracker.ietf.org/doc/html/rfc5646#section-2.1" target="_blank" rel="noopener">RFC 5646</a> tags.</p>
+        <pre><code>[languages]
+  [languages.en]
+    locale = "en-US"
+    label = "English"
+    weight = 1
+  [languages.id]
+    locale = "id-ID"
+    label = "Indonesia"
+    weight = 2</code></pre>
+        <h3>Localized parameters</h3>
+        <p>Per-language <code>params</code> (description, tagline, …) override the global ones:</p>
+        <pre><code>[params]
+  tagline = "Analyst &amp; engineer"
+
+[languages.id.params]
+  description = "Penggemar Analytical Engine dan pemecah kode."
+  tagline = "Analis &amp; insinyur"</code></pre>
+        <h3>Content translation</h3>
+        <p>Put translated pages in a folder named after the language key, e.g. <code>content/id/links/…</code>:</p>
+        <pre><code>content/
+├── links/github.md   # English (default)
+├── _index.md         # English home
+└── id/
+    ├── _index.md     # Indonesian home
+    └── links/github.md</code></pre>
+        <h3>Language switcher</h3>
+        <p>The theme renders a language switcher (top-left) automatically when the site is multilingual, using each language's <code>label</code>.</p>
+        <h3>Translation strings</h3>
+        <p>UI strings (Back, Open link, …) live in <code>i18n/</code>:</p>
+        <pre><code>i18n/
+├── en.toml   # English
+└── id.toml   # Indonesian</code></pre>
+        <p>Add any other language as <code>i18n/&lt;lang&gt;.toml</code> — keys fall back to English when missing.</p>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

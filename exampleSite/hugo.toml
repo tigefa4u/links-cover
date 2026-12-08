@@ -1,8 +1,9 @@
 baseURL = "https://example.org/"
 title = "Ada Lovelace"
-locale = "en-us"
+locale = "en-US"
 theme = "links-cover"
 defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = false
 paginater = false
 enableRobotsTXT = true
 buildFuture = false
@@ -38,8 +39,21 @@ disableKinds = ["taxonomy", "term"]
 
 [languages]
   [languages.en]
-    locale = "en-us"
+    title = "Ada Lovelace"
+    locale = "en-US"
+    label = "English"
     weight = 1
+    [languages.en.params]
+      description = "Analytical engine enthusiast and code breaker."
+      tagline = "Analyst & engineer"
+  [languages.id]
+    title = "Ada Lovelace"
+    locale = "id-ID"
+    label = "Indonesia"
+    weight = 2
+    [languages.id.params]
+      description = "Penggemar Analytical Engine dan pemecah kode."
+      tagline = "Analis & insinyur"
 
 [markup]
   [markup.highlight]

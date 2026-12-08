@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Konfigurasi — Links Cover</title>
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="d-flex h-100 text-center">
+  <div class="cover-container d-flex w-100 h-100 p-3 mx-auto flex-column">
+    <main class="px-3 mx-auto text-start single" style="max-width: 44rem;">
+      <a class="btn btn-outline-theme btn-sm mb-4" href="/id/"><i class="bi bi-arrow-left me-1"></i>Kembali</a>
+      <h1 class="display-5 fw-bold mb-3">Konfigurasi</h1>
+      <div class="content mb-3">
+        <p>Links Cover sepenuhnya multibahasa — memakai <a href="https://gohugo.io/configuration/languages/" target="_blank" rel="noopener">Hugo languages</a>.</p>
+        <h2>Konfigurasi bahasa</h2>
+        <p>Tambahkan blok <code>languages</code> di konfigurasi situs Anda. Kunci bahasa harus berupa tag <a href="https://datatracker.ietf.org/doc/html/rfc5646#section-2.1" target="_blank" rel="noopener">RFC 5646</a> yang valid.</p>
+        <pre><code>[languages]
+  [languages.en]
+    locale = "en-US"
+    label = "English"
+    weight = 1
+  [languages.id]
+    locale = "id-ID"
+    label = "Indonesia"
+    weight = 2</code></pre>
+        <h3>Parameter terlokalisasi</h3>
+        <p><code>params</code> per bahasa (description, tagline, …) menimpa nilai global:</p>
+        <pre><code>[params]
+  tagline = "Analyst &amp; engineer"
+
+[languages.id.params]
+  description = "Penggemar Analytical Engine dan pemecah kode."
+  tagline = "Analis &amp; insinyur"</code></pre>
+        <h3>Terjemahan konten</h3>
+        <p>Letakkan halaman terjemahan di folder bernama sesuai kunci bahasa, mis. <code>content/id/links/…</code>:</p>
+        <pre><code>content/
+├── links/github.md   # English (default)
+├── _index.md         # Beranda English
+└── id/
+    ├── _index.md     # Beranda Indonesia
+    └── links/github.md</code></pre>
+        <h3>Pengalih bahasa</h3>
+        <p>Tema menampilkan pengalih bahasa (kiri-atas) otomatis saat situs multibahasa, memakai <code>label</code> tiap bahasa.</p>
+        <h3>String terjemahan</h3>
+        <p>String antarmuka (Kembali, Buka tautan, …) berada di <code>i18n/</code>:</p>
+        <pre><code>i18n/
+├── en.toml   # English
+└── id.toml   # Indonesian</code></pre>
+        <p>Tambahkan bahasa lain sebagai <code>i18n/&lt;lang&gt;.toml</code> — kunci yang tidak ada akan memakai English.</p>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

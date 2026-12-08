@@ -15,6 +15,7 @@
   <meta property="og:site_name" content="{{ site.Title }}">
   <meta property="og:title" content="{{ .Title }}">
   <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:locale" content="{{ site.Language.Locale | default "en" }}">
   {{ with .Description | default site.Params.description }}<meta property="og:description" content="{{ . }}">{{ end }}
   {{ with site.Params.avatar }}<meta property="og:image" content="{{ . | absURL }}">{{ end }}
   {{ end }}
@@ -27,7 +28,14 @@
 </head>
 <body class="d-flex h-100 text-center">
   <div class="cover-container d-flex w-100 h-100 p-3 mx-auto flex-column">
-    <button type="button" id="themeToggle" class="btn btn-sm btn-outline-light position-absolute top-0 end-0 m-3" aria-label="Toggle color theme">
+    {{ if hugo.IsMultilingual }}
+    <nav class="position-absolute top-0 start-0 m-3 d-flex gap-2" aria-label="{{ T "languageSwitch" }}">
+      {{ range site.Home.AllTranslations }}
+        <a class="btn btn-sm btn-outline-theme{{ if eq .Language.Lang site.Language.Lang }} active{{ end }}" href="{{ .Permalink }}">{{ .Language.Label | default .Language.Lang }}</a>
+      {{ end }}
+    </nav>
+    {{ end }}
+    <button type="button" id="themeToggle" class="btn btn-sm btn-outline-light position-absolute top-0 end-0 m-3" aria-label="{{ T "toggleTheme" }}">
       <i id="themeToggleIcon" class="bi bi-moon-stars" aria-hidden="true"></i>
     </button>
     {{ block "main" . }}{{ end }}

@@ -1,0 +1,20 @@
+[back]
+other = "Back"
+
+[openLink]
+other = "Open link"
+
+[published]
+other = "Published"
+
+[pageNotFound]
+other = "Page not found"
+
+[backHome]
+other = "Back home"
+
+[toggleTheme]
+other = "Toggle color theme"
+
+[languageSwitch]
+other = "Language"
