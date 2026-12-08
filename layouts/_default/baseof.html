@@ -51,10 +51,14 @@
       </button>
     </div>
     {{ block "main" . }}{{ end }}
-    <footer class="mt-auto text-secondary-emphasis small">
-      {{ with site.Params.footer }}<p>{{ . | safeHTML }}</p>{{ end }}
-      <p class="mb-0">© {{ now.Year }} <a class="link-secondary" href="{{ "/" | relURL }}">{{ site.Title }}</a></p>
-    </footer>
+    {{ if templates.Exists "partials/footer.html" }}
+      {{ partial "footer.html" . }}
+    {{ else }}
+      <footer class="mt-auto text-secondary-emphasis small">
+        {{ with site.Params.footer }}<p>{{ . | safeHTML }}</p>{{ end }}
+        <p class="mb-0">© {{ now.Year }} <a class="link-secondary" href="{{ "/" | relURL }}">{{ site.Title }}</a></p>
+      </footer>
+    {{ end }}
   </div>
   <script src="{{ "vendor/three/three.min.js" | relURL }}"></script>
   {{ if site.Params.vanta.enabled | default true }}<script src="{{ "vendor/vanta/vanta.net.min.js" | relURL }}"></script>{{ end }}

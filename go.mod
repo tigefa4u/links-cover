@@ -1,3 +1,3 @@
-module github.com/example/links-cover
+module github.com/tigefa4u/links-cover
 
 go 1.23

@@ -1,40 +1,56 @@
-{{/* Map a social handle (site.Params.social key) or a link name to a Bootstrap Icons class. */}}
-{{ $map := dict
-  "github" "bi-github"
-  "gitlab" "bi-gitlab"
-  "twitter" "bi-twitter-x"
-  "x" "bi-twitter-x"
-  "mastodon" "bi-mastodon"
-  "instagram" "bi-instagram"
-  "linkedin" "bi-linkedin"
-  "youtube" "bi-youtube"
-  "twitch" "bi-twitch"
-  "facebook" "bi-facebook"
-  "threads" "bi-threads"
-  "tiktok" "bi-tiktok"
-  "reddit" "bi-reddit"
-  "pinterest" "bi-pinterest"
-  "snapchat" "bi-snapchat"
-  "telegram" "bi-telegram"
-  "whatsapp" "bi-whatsapp"
-  "discord" "bi-discord"
-  "signal" "bi-chat-left-dots"
-  "steam" "bi-steam"
-  "spotify" "bi-spotify"
-  "soundcloud" "bi-soundcloud"
-  "medium" "bi-medium"
-  "devto" "bi-code-slash"
-  "blog" "bi-pencil-square"
-  "website" "bi-globe2"
-  "globe" "bi-globe2"
-  "mail" "bi-envelope"
-  "email" "bi-envelope"
-  "envelope" "bi-envelope"
-  "rss" "bi-rss"
-  "link" "bi-link-45deg"
-  "arrow" "bi-arrow-up-right"
-  "home" "bi-house"
-  "contact" "bi-person-lines-fill"
-}}
-{{ $key := (.icon | default .) | lower }}
-{{ with index $map $key }}{{ . }}{{ else }}bi-link-45deg{{ end }}
+{{/* Full icon markup for a named icon.
+   Priority:
+   1. Custom SVG asset: assets/icons/<name>.svg (rendered inline, like Lynx's icon partial)
+   2. Bootstrap Icons class — name already "bi-..." passed through, else looked up in the map
+   Params: .icon (name) | .class (extra classes, e.g. "me-2") */}}
+{{ $name := .icon | default . }}
+{{ $extra := .class | default "" }}
+{{ $aliases := dict "starlink" "Starlink_Logo_2024" }}
+{{ $file := index $aliases $name | default $name }}
+{{ $svg := resources.Get (printf "icons/%s.svg" $file) }}
+{{ if $svg }}
+  <span class="lc-custom-icon {{ $extra }}">{{ $svg.Content | safeHTML }}</span>
+{{ else }}
+  {{ $map := dict
+    "github" "bi-github"
+    "gitlab" "bi-gitlab"
+    "twitter" "bi-twitter-x"
+    "x" "bi-twitter-x"
+    "mastodon" "bi-mastodon"
+    "instagram" "bi-instagram"
+    "linkedin" "bi-linkedin"
+    "youtube" "bi-youtube"
+    "twitch" "bi-twitch"
+    "facebook" "bi-facebook"
+    "threads" "bi-threads"
+    "tiktok" "bi-tiktok"
+    "reddit" "bi-reddit"
+    "pinterest" "bi-pinterest"
+    "snapchat" "bi-snapchat"
+    "telegram" "bi-telegram"
+    "whatsapp" "bi-whatsapp"
+    "discord" "bi-discord"
+    "signal" "bi-chat-left-dots"
+    "steam" "bi-steam"
+    "spotify" "bi-spotify"
+    "soundcloud" "bi-soundcloud"
+    "medium" "bi-medium"
+    "devto" "bi-code-slash"
+    "blog" "bi-pencil-square"
+    "website" "bi-globe2"
+    "globe" "bi-globe2"
+    "mail" "bi-envelope"
+    "email" "bi-envelope"
+    "envelope" "bi-envelope"
+    "rss" "bi-rss"
+    "link" "bi-link-45deg"
+    "arrow" "bi-arrow-up-right"
+    "home" "bi-house"
+    "contact" "bi-person-lines-fill"
+  }}
+  {{ $key := $name | lower }}
+  {{ if not (strings.HasPrefix $key "bi-") }}
+    {{ $key = index $map $key | default "bi-link-45deg" }}
+  {{ end }}
+  <i class="bi {{ $key }} {{ $extra }}" aria-hidden="true"></i>
+{{ end }}

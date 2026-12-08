@@ -2,7 +2,7 @@
 
 Tema [Hugo](https://gohugo.io) link-in-bio (gaya link.tree) minimalis yang dibangun dari [contoh Cover Bootstrap 5.3](https://getbootstrap.com/docs/5.3/examples/cover/) dan [Bootstrap Icons](https://icons.getbootstrap.com). Satu halaman, terpusat, gelap secara bawaan, dengan tumpukan tombol tautan sosial selebar penuh dan deretan ikon sosial tanpa label.
 
-![Tangkapan layar Links Cover](https://raw.githubusercontent.com/example/links-cover/main/images/screenshot.png)
+![Tangkapan layar Links Cover](https://raw.githubusercontent.com/tigefa4u/links-cover/main/images/screenshot.png)
 
 ## Fitur
 
@@ -27,7 +27,7 @@ Tema [Hugo](https://gohugo.io) link-in-bio (gaya link.tree) minimalis yang diban
 Clone tema ke direktori themes situs Anda:
 
 ```sh
-git clone https://github.com/example/links-cover.git themes/links-cover
+git clone https://github.com/tigefa4u/links-cover.git themes/links-cover
 ```
 
 Atau tambahkan sebagai modul Hugo (sesuaikan path modul):
@@ -35,7 +35,7 @@ Atau tambahkan sebagai modul Hugo (sesuaikan path modul):
 ```toml
 [module]
   [[module.imports]]
-    path = "github.com/example/links-cover"
+    path = "github.com/tigefa4u/links-cover"
 ```
 
 Lalu set `theme = "links-cover"` di konfigurasi situs Anda.

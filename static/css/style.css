@@ -121,6 +121,28 @@ footer a:hover { color: var(--lc-fg); text-decoration: underline; }
   color: var(--lc-fg-muted);
 }
 
+/* Custom SVG icons (assets/icons/*.svg) rendered inline in link buttons */
+.lc-custom-icon {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 0.5rem;
+  vertical-align: middle;
+}
+.lc-custom-icon svg {
+  width: 1.1em;
+  height: 1.1em;
+  fill: currentColor;
+}
+.lc-custom-icon svg path {
+  fill: currentColor;
+}
+/* Brand SVGs that carry their own fill should keep it — opt out via a class
+   set on the <span> (e.g. Starlink's white logo on a colored button) */
+.lc-custom-icon--keep-fill svg,
+.lc-custom-icon--keep-fill svg path {
+  fill: initial;
+}
+
 @media (max-width: 575.98px) {
   .display-4 { font-size: calc(1.6rem + 1.4vw); }
   .display-5 { font-size: calc(1.4rem + 1.2vw); }

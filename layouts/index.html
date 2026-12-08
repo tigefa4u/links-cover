@@ -12,9 +12,10 @@
     {{ with $links }}
     <div class="links mt-2 mb-4">
       {{ range . }}
-        {{ $icon := .Params.icon | default (partial "social-icon" (dict "icon" .Title)) }}
-        <a class="link-btn w-100" href="{{ .Params.href | default .RelPermalink }}" target="_blank" rel="noopener noreferrer" title="{{ .Title }}">
-          {{ if $icon }}<i class="bi {{ $icon }} me-2" aria-hidden="true"></i>{{ end }}<span>{{ .Title }}</span>
+        {{ $iconName := .Params.icon | default .Title }}
+        {{ $rel := .Params.rel | default "noopener noreferrer" }}
+        <a class="link-btn w-100" href="{{ .Params.href | default .RelPermalink }}" target="_blank" rel="{{ $rel }}" title="{{ .Title }}">
+          {{ partial "social-icon" (dict "icon" $iconName "class" "me-2") }}<span>{{ .Title }}</span>
         </a>
       {{ end }}
     </div>
@@ -24,8 +25,10 @@
     <div class="social-icons mb-3">
       {{ range $handle, $url := . }}
         {{ if $url }}
-        <a class="link-body-emphasis social-icon" href="{{ $url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $handle }}" title="{{ $handle }}">
-          <i class="bi {{ partial "social-icon" (dict "icon" $handle) }}" aria-hidden="true"></i>
+        {{ $rel := "noopener noreferrer" }}
+        {{ if eq $handle "mastodon" }}{{ $rel = "me noopener noreferrer" }}{{ end }}
+        <a class="link-body-emphasis social-icon" href="{{ $url }}" target="_blank" rel="{{ $rel }}" aria-label="{{ $handle }}" title="{{ $handle }}">
+          {{ partial "social-icon" (dict "icon" $handle) }}
         </a>
         {{ end }}
       {{ end }}

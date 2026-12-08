@@ -2,7 +2,7 @@
 
 A minimal link-in-bio (link.tree-style) [Hugo](https://gohugo.io) theme built on the [Bootstrap 5.3 Cover example](https://getbootstrap.com/docs/5.3/examples/cover/) and [Bootstrap Icons](https://icons.getbootstrap.com). One page, centered, dark by default, with a stack of full-width social link buttons and a row of icon-only social links.
 
-![Links Cover screenshot](https://raw.githubusercontent.com/example/links-cover/main/images/screenshot.png)
+![Links Cover screenshot](https://raw.githubusercontent.com/tigefa4u/links-cover/main/images/screenshot.png)
 
 ## Features
 
@@ -27,7 +27,7 @@ A minimal link-in-bio (link.tree-style) [Hugo](https://gohugo.io) theme built on
 Clone the theme into your site's themes directory:
 
 ```sh
-git clone https://github.com/example/links-cover.git themes/links-cover
+git clone https://github.com/tigefa4u/links-cover.git themes/links-cover
 ```
 
 Or add it as a Hugo module (adjust the module path):
@@ -35,7 +35,7 @@ Or add it as a Hugo module (adjust the module path):
 ```toml
 [module]
   [[module.imports]]
-    path = "github.com/example/links-cover"
+    path = "github.com/tigefa4u/links-cover"
 ```
 
 Then set `theme = "links-cover"` in your site config.
