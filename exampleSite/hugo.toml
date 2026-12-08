@@ -1,0 +1,46 @@
+baseURL = "https://example.org/"
+title = "Ada Lovelace"
+locale = "en-us"
+theme = "links-cover"
+defaultContentLanguage = "en"
+paginater = false
+enableRobotsTXT = true
+buildFuture = false
+disableKinds = ["taxonomy", "term"]
+
+[params]
+  description = "Analytical engine enthusiast and code breaker."
+  tagline = "Analyst & engineer"
+  author = "Ada Lovelace"
+  avatar = "/images/avatar.svg"
+  favicon = "/images/avatar.svg"
+  themeColor = "#0d1117"
+  footer = 'Crafted with <a href="https://gohugo.io" class="link-secondary" target="_blank" rel="noopener">Hugo</a> · <a href="https://getbootstrap.com" class="link-secondary" target="_blank" rel="noopener">Bootstrap</a>'
+  opengraph = true
+  [params.social]
+    github = "https://github.com/example"
+    x = "https://x.com/example"
+    instagram = "https://instagram.com/example"
+    youtube = "https://youtube.com/@example"
+    linkedin = "https://linkedin.com/in/example"
+    mastodon = "https://fosstodon.org/@example"
+    telegram = "https://t.me/example"
+    email = "mailto:ada@example.org"
+    rss = "/index.xml"
+
+[services]
+  [services.rss]
+    limit = 20
+
+[module]
+  [module.hugoVersion]
+    min = "0.130.0"
+
+[languages]
+  [languages.en]
+    locale = "en-us"
+    weight = 1
+
+[markup]
+  [markup.highlight]
+    noClasses = false

@@ -1,0 +1,16 @@
+{{ define "main" }}
+  <main class="px-3 mx-auto text-start single" style="max-width: 44rem;">
+    <a class="btn btn-outline-theme btn-sm mb-4" href="{{ "/" | relURL }}"><i class="bi bi-arrow-left me-1"></i>Back</a>
+    <h1 class="display-5 fw-bold mb-3">{{ .Title }}</h1>
+    {{ with .Content }}<div class="content mb-4">{{ . }}</div>{{ end }}
+    <ul class="list-unstyled">
+      {{ range .Pages.ByTitle }}
+      <li class="mb-2">
+        <a class="link-body-emphasis" href="{{ .Params.href | default .RelPermalink }}" target="_blank" rel="noopener noreferrer">
+          {{ with .Params.icon }}<i class="bi {{ . }} me-2" aria-hidden="true"></i>{{ end }}{{ .Title }}
+        </a>
+      </li>
+      {{ end }}
+    </ul>
+  </main>
+{{ end }}

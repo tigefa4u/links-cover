@@ -1,0 +1,16 @@
+name = "Links Cover"
+license = "MIT"
+licenselink = "https://github.com/example/links-cover/blob/main/LICENSE"
+description = "A single-page link-in-bio theme (Bootstrap 5.3 Cover style) with a stacked list of social links and Bootstrap Icons."
+homepage = "https://github.com/example/links-cover"
+demosite = "https://example.org"
+tags = ["links", "linktree", "bootstrap", "social", "single-page", "bio"]
+features = ["Bootstrap 5.3 Cover layout", "Bootstrap Icons", "Dark/light theme toggle with OS default", "Link posts with icon + description", "Social icon row from config", "RSS feed for links", "Localized (i18n-ready)", "No external CDN; assets vendored"]
+authors = [
+  {name = "Your Name", homepage = "https://example.org"}
+]
+
+[original]
+author = "Bootstrap team"
+homepage = "https://getbootstrap.com"
+repo = "https://github.com/twbs/bootstrap"

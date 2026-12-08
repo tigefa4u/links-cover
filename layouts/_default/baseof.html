@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale | default "en" }}" data-bs-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+  <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ with site.Params.description }}{{ . }}{{ end }}{{ end }}">
+  <meta name="author" content="{{ with site.Params.author }}{{ . }}{{ end }}">
+  {{ hugo.Generator }}
+  {{ with site.Params.favicon }}<link rel="icon" href="{{ . | absURL }}" type="image/svg+xml">{{ end }}
+  <meta name="theme-color" content="{{ site.Params.themeColor | default "#0d1117" }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  {{ if site.Params.opengraph }}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.Title }}">
+  <meta property="og:title" content="{{ .Title }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  {{ with .Description | default site.Params.description }}<meta property="og:description" content="{{ . }}">{{ end }}
+  {{ with site.Params.avatar }}<meta property="og:image" content="{{ . | absURL }}">{{ end }}
+  {{ end }}
+  {{ with .OutputFormats.Get "rss" -}}
+  <link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ site.Title }}">
+  {{- end }}
+  <link rel="stylesheet" href="{{ "vendor/bootstrap/bootstrap.min.css" | relURL }}">
+  <link rel="stylesheet" href="{{ "vendor/bootstrap-icons/bootstrap-icons.min.css" | relURL }}">
+  <link rel="stylesheet" href="{{ "css/style.css" | relURL }}">
+</head>
+<body class="d-flex h-100 text-center">
+  <div class="cover-container d-flex w-100 h-100 p-3 mx-auto flex-column">
+    <button type="button" id="themeToggle" class="btn btn-sm btn-outline-light position-absolute top-0 end-0 m-3" aria-label="Toggle color theme">
+      <i id="themeToggleIcon" class="bi bi-moon-stars" aria-hidden="true"></i>
+    </button>
+    {{ block "main" . }}{{ end }}
+    <footer class="mt-auto text-secondary-emphasis small">
+      {{ with site.Params.footer }}<p>{{ . | safeHTML }}</p>{{ end }}
+      <p class="mb-0">© {{ now.Year }} <a class="link-secondary" href="{{ "/" | relURL }}">{{ site.Title }}</a></p>
+    </footer>
+  </div>
+  <script src="{{ "vendor/bootstrap/bootstrap.bundle.min.js" | relURL }}"></script>
+  <script src="{{ "js/theme.js" | relURL }}"></script>
+</body>
+</html>
