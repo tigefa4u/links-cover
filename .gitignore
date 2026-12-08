@@ -1,2 +1,7 @@
 /exampleSite/public/
 exampleSite/.hugo_build.lock
+
+# Gallery-required screenshots (global gitignore has "*.png")
+!images/
+images/*
+!images/*.png
