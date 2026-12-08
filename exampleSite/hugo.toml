@@ -18,6 +18,13 @@ disableKinds = ["taxonomy", "term"]
   themeColor = "#0d1117"
   footer = 'Crafted with <a href="https://gohugo.io" class="link-secondary" target="_blank" rel="noopener">Hugo</a> · <a href="https://getbootstrap.com" class="link-secondary" target="_blank" rel="noopener">Bootstrap</a>'
   opengraph = true
+  [params.vanta]
+    enabled = true
+    color = "#7aa2f7"
+    points = 12
+    maxDistance = 22
+    spacing = 15
+    showLines = true
   [params.social]
     github = "https://github.com/example"
     x = "https://x.com/example"

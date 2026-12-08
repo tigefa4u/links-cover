@@ -50,6 +50,20 @@
 ├── en.toml   # English
 └── id.toml   # Indonesian</code></pre>
         <p>Add any other language as <code>i18n/&lt;lang&gt;.toml</code> — keys fall back to English when missing.</p>
+        <h2>Vanta NET background</h2>
+        <p>Optional — animated 3D <a href="https://github.com/tengbao/vanta" target="_blank" rel="noopener">Vanta</a> <strong>NET</strong> background behind all content (vendored three.js r134).</p>
+        <pre><code>[params.vanta]
+  enabled = true
+  color = "#7aa2f7"      # point & line color
+  backgroundColor = ""   # empty → follows theme (dark/light)
+  points = 12            # points per axis
+  maxDistance = 22       # line draw distance
+  spacing = 15           # point grid spacing
+  showLines = true
+  mouseControls = true
+  touchControls = true
+  gyroControls = false</code></pre>
+        <p>All keys optional; defaults as above. Set <code>enabled = false</code> to turn it off. The background color tracks the theme toggle; <code>color</code> stays fixed.</p>
       </div>
     </main>
   </div>

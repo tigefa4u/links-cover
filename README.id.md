@@ -13,6 +13,7 @@ Tema [Hugo](https://gohugo.io) link-in-bio (gaya link.tree) minimalis yang diban
 - Aset di-vendor: tanpa CDN eksternal, tetap berfungsi offline.
 - Umpan RSS tautan Anda (`/index.xml`).
 - Arketipe `hugo new link "nama"` untuk menambah tautan.
+- **Latar belakang animasi Vanta NET** (three.js r134 di-vendor, bisa dikonfigurasi via `params.vanta`).
 - Siap i18n (`site.Language.Locale`), responsif, halaman 404.
 - **Multibahasa** (lihat [Konfigurasi](https://gohugo.io/configuration/languages/)): string UI Inggris + Indonesia bawaan, pengalih bahasa, params dan konten per bahasa. Lihat [dokumentasi konfigurasi (Indonesia)](https://example.org/docs/id/) / [English docs](https://example.org/docs/en/).
 
@@ -128,6 +129,26 @@ description: "Kode sumber dan proyek."
 ```
 
 Isi halaman tautan sekaligus menjadi halaman detailnya (dirender dengan `single.html`).
+
+### Latar belakang Vanta NET (opsional)
+
+Animasi 3D [Vanta](https://github.com/tengbao/vanta) varian **NET** di belakang semua konten. `three.js r134` dan `vanta.net.min.js` di-vendor di `static/vendor/` — tanpa CDN.
+
+```toml
+[params.vanta]
+  enabled = true
+  color = "#7aa2f7"      # warna titik & garis
+  backgroundColor = ""   # kosong → ikut tema (gelap/terang)
+  points = 12            # jumlah titik per sumbu
+  maxDistance = 22       # jarak garis antar titik
+  spacing = 15           # jarak kisi titik
+  showLines = true
+  mouseControls = true
+  touchControls = true
+  gyroControls = false
+```
+
+Semua kunci opsional; nilai bawaan seperti di atas. Set `enabled = false` untuk mematikan. Warna latar menyesuaikan saat pengalih tema ditekan; `color` tetap.
 
 ## Metadata tema untuk themes.gohugo.io
 

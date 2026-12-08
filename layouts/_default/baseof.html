@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="{{ "css/style.css" | relURL }}">
 </head>
 <body class="d-flex h-100 text-center">
+  <div id="vanta-bg" class="position-fixed top-0 start-0 w-100 h-100"></div>
   <div class="cover-container d-flex w-100 h-100 p-3 mx-auto flex-column">
     {{ if hugo.IsMultilingual }}
     <nav class="position-absolute top-0 start-0 m-3 d-flex gap-2" aria-label="{{ T "languageSwitch" }}">
@@ -44,7 +45,13 @@
       <p class="mb-0">© {{ now.Year }} <a class="link-secondary" href="{{ "/" | relURL }}">{{ site.Title }}</a></p>
     </footer>
   </div>
+  <script src="{{ "vendor/three/three.min.js" | relURL }}"></script>
+  {{ if site.Params.vanta.enabled | default true }}<script src="{{ "vendor/vanta/vanta.net.min.js" | relURL }}"></script>{{ end }}
   <script src="{{ "vendor/bootstrap/bootstrap.bundle.min.js" | relURL }}"></script>
   <script src="{{ "js/theme.js" | relURL }}"></script>
+  <script>
+    window.linksCoverVanta = {{ with site.Params.vanta }}{{ . | jsonify | safeJS }}{{ else }}{}{{ end }};
+  </script>
+  <script src="{{ "js/vanta.js" | relURL }}"></script>
 </body>
 </html>

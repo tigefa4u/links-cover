@@ -50,6 +50,20 @@
 ├── en.toml   # English
 └── id.toml   # Indonesian</code></pre>
         <p>Tambahkan bahasa lain sebagai <code>i18n/&lt;lang&gt;.toml</code> — kunci yang tidak ada akan memakai English.</p>
+        <h2>Vanta NET background</h2>
+        <p>Opsional — animasi latar belakang 3D <a href="https://github.com/tengbao/vanta" target="_blank" rel="noopener">Vanta</a> varian <strong>NET</strong> di belakang semua konten (three.js r134 di-vendor).</p>
+        <pre><code>[params.vanta]
+  enabled = true
+  color = "#7aa2f7"      # warna titik & garis
+  backgroundColor = ""   # kosong → ikut tema (gelap/terang)
+  points = 12            # jumlah titik per sumbu
+  maxDistance = 22       # jarak garis antar titik
+  spacing = 15           # jarak kisi titik
+  showLines = true
+  mouseControls = true
+  touchControls = true
+  gyroControls = false</code></pre>
+        <p>Semua kunci opsional; nilai bawaan seperti di atas. Set <code>enabled = false</code> untuk mematikannya. Warna latar menyesuaikan saat pengalih tema ditekan; warna <code>color</code> tetap.</p>
       </div>
     </main>
   </div>

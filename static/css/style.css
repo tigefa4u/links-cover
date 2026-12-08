@@ -6,18 +6,28 @@
   --lc-fg: #dee2e6;
   --lc-fg-muted: rgba(222, 226, 230, 0.65);
   --lc-border: rgba(222, 226, 230, 0.4);
+  --lc-accent: #0d6efd;
 }
 html[data-bs-theme="light"] {
   --lc-bg: #f8f9fa;
   --lc-fg: #212529;
   --lc-fg-muted: rgba(33, 37, 41, 0.6);
   --lc-border: rgba(33, 37, 41, 0.35);
+  --lc-accent: #0d6efd;
 }
 
 html, body { height: 100%; }
 body {
   background-color: var(--lc-bg);
   color: var(--lc-fg);
+}
+
+/* Vanta canvas behind everything; content sits above it */
+#vanta-bg {
+  z-index: -1;
+}
+#vanta-bg canvas {
+  display: block;
 }
 
 .cover-container {

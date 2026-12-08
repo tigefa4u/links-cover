@@ -13,6 +13,7 @@ A minimal link-in-bio (link.tree-style) [Hugo](https://gohugo.io) theme built on
 - Vendored assets: no external CDN, works offline.
 - RSS feed of your links (`/index.xml`).
 - `hugo new link "name"` archetype for adding links.
+- **Vanta NET animated background** (three.js r134 vendored, configurable via `params.vanta`).
 - i18n-ready (`site.Language.Locale`), responsive, 404 page.
 - **Multilingual** (see [Configuration](https://gohugo.io/configuration/languages/)): built-in English + Indonesian UI strings, language switcher, per-language params and content. See the [English docs](https://example.org/docs/en/) / [dokumentasi Indonesia](https://example.org/docs/id/).
 
@@ -128,6 +129,26 @@ description: "Source code and projects."
 ```
 
 The body of the link page doubles as its detail page (rendered with `single.html`).
+
+### Vanta NET background (optional)
+
+Animated 3D [Vanta](https://github.com/tengbao/vanta) **NET** background behind all content. `three.js r134` and `vanta.net.min.js` are vendored under `static/vendor/` — no CDN.
+
+```toml
+[params.vanta]
+  enabled = true
+  color = "#7aa2f7"      # point & line color
+  backgroundColor = ""   # empty → follows theme (dark/light)
+  points = 12            # points per axis
+  maxDistance = 22       # line draw distance
+  spacing = 15           # point grid spacing
+  showLines = true
+  mouseControls = true
+  touchControls = true
+  gyroControls = false
+```
+
+All keys optional; defaults as above. Set `enabled = false` to disable. The background color tracks the theme toggle; `color` stays fixed.
 
 ## Theme metadata for themes.gohugo.io
 
