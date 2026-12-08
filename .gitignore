@@ -5,3 +5,7 @@ exampleSite/.hugo_build.lock
 !images/
 images/*
 !images/*.png
+
+# Hugo build output at theme root (generated)
+/public/
+/.hugo_build.lock
