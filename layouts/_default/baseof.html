@@ -29,16 +29,27 @@
 <body class="d-flex h-100 text-center">
   <div id="vanta-bg" class="position-fixed top-0 start-0 w-100 h-100"></div>
   <div class="cover-container d-flex w-100 h-100 p-3 mx-auto flex-column">
-    {{ if hugo.IsMultilingual }}
-    <nav class="position-absolute top-0 start-0 m-3 d-flex gap-2" aria-label="{{ T "languageSwitch" }}">
-      {{ range site.Home.AllTranslations }}
-        <a class="btn btn-sm btn-outline-theme{{ if eq .Language.Lang site.Language.Lang }} active{{ end }}" href="{{ .Permalink }}">{{ .Language.Label | default .Language.Lang }}</a>
+    <div class="position-absolute top-0 end-0 m-3 d-flex gap-2">
+      {{ if hugo.IsMultilingual }}
+      <div class="dropdown">
+        <button type="button" id="langToggle" class="btn btn-sm btn-outline-light dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="{{ T "languageSwitch" }}">
+          <i class="bi bi-translate" aria-hidden="true"></i>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end">
+          {{ range site.Home.AllTranslations }}
+          <li>
+            <a class="dropdown-item{{ if eq .Language.Lang site.Language.Lang }} active{{ end }}" href="{{ .Permalink }}"{{ if eq .Language.Lang site.Language.Lang }} aria-current="true"{{ end }}>
+              {{ if eq .Language.Lang site.Language.Lang }}<i class="bi bi-check2 me-1" aria-hidden="true"></i>{{ end }}{{ .Language.Label | default .Language.Lang }}
+            </a>
+          </li>
+          {{ end }}
+        </ul>
+      </div>
       {{ end }}
-    </nav>
-    {{ end }}
-    <button type="button" id="themeToggle" class="btn btn-sm btn-outline-light position-absolute top-0 end-0 m-3" aria-label="{{ T "toggleTheme" }}">
-      <i id="themeToggleIcon" class="bi bi-moon-stars" aria-hidden="true"></i>
-    </button>
+      <button type="button" id="themeToggle" class="btn btn-sm btn-outline-light" aria-label="{{ T "toggleTheme" }}">
+        <i id="themeToggleIcon" class="bi bi-moon-stars" aria-hidden="true"></i>
+      </button>
+    </div>
     {{ block "main" . }}{{ end }}
     <footer class="mt-auto text-secondary-emphasis small">
       {{ with site.Params.footer }}<p>{{ . | safeHTML }}</p>{{ end }}
